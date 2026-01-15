@@ -68,3 +68,21 @@ map("n", "[t", function()
   require("todo-comments").jump_prev()
 end, { desc = "Previous todo comment" })
 
+map("n", "<leader>rr", function()
+    vim.cmd("write")
+    -- Folder: output
+    -- Standard: C++23 (Latest)
+    -- Optimization: -O3 (Fastest)
+    -- Warnings: -Wall (Safety)
+    local compile_run_cmd = "if not exist output mkdir output && " ..
+                            "g++ -O3 -std=c++23 -Wall % -o output/%:t:r.exe && " ..
+                            "output\\%:t:r.exe & pause"
+    
+    vim.cmd("vsp | term " .. compile_run_cmd)
+end, { desc = "Compile and run C++23 on Windows" })
+
+map("n", "<leader>cp", function()
+    local template_path = vim.fn.stdpath("config") .. "/templates/cp.cpp"
+    vim.cmd("0read " .. template_path)
+end, { desc = "Insert CP template" })
+

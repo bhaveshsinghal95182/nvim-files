@@ -40,11 +40,13 @@ return {
         "javascript",
         "rust",
         "tsx",
+        "cpp",
+        "c",
       },
     },
   },
 
-  { "antosha417/nvim-lsp-file-operations", config = {} },
+  { "antosha417/nvim-lsp-file-operations", opts = {} },
   {
     "nvim-tree/nvim-tree.lua",
     opts = {
