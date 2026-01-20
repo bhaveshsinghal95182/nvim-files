@@ -20,6 +20,7 @@ return {
         "tailwindcss",
         "lua_ls",
         "prettier",
+        "clangd",
       },
     },
   },
@@ -42,6 +43,9 @@ return {
         "tsx",
         "cpp",
         "c",
+        "vim",
+        "lua",
+        "vimdoc",
       },
     },
   },
@@ -107,16 +111,36 @@ return {
       require("competitest").setup()
     end,
   },
-  -- test new blink
-  -- { import = "nvchad.blink.lazyspec" },
 
-  -- {
-  -- 	"nvim-treesitter/nvim-treesitter",
-  -- 	opts = {
-  -- 		ensure_installed = {
-  -- 			"vim", "lua", "vimdoc",
-  --      "html", "css"
-  -- 		},
-  -- 	},
-  -- },
+  {
+    "A7lavinraj/assistant.nvim",
+    lazy = false,
+    keys = {
+      { "<leader>a", "<cmd>Assistant<cr>", desc = "Assistant.nvim" },
+    },
+    opts = {
+      commands = {
+        cpp = {
+          extension = "cpp",
+          template = nil,
+          compile = {
+            main = "g++",
+            args = {
+              "$FILENAME_WITH_EXTENSION",
+              "-std=c++23",
+              "-O2",
+              "-Wall",
+              "-Wextra",
+              "-o",
+              "output/$FILENAME_WITHOUT_EXTENSION.exe",
+            },
+          },
+          execute = {
+            main = "output/$FILENAME_WITHOUT_EXTENSION.exe",
+            args = nil,
+          },
+        },
+      },
+    },
+  },
 }

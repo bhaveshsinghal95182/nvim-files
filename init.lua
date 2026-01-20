@@ -35,3 +35,6 @@ require "autocmds"
 vim.schedule(function()
   require "mappings"
 end)
+
+vim.opt.shell = "pwsh.exe"
+vim.opt.shellcmdflag = "-NoLogo -NoProfile -Command"
