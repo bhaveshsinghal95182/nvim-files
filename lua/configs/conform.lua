@@ -13,6 +13,9 @@ local options = {
 
     cpp = { "clang_format" },
     c = { "clang_format" },
+
+    -- goimports fixes the import block, gofumpt is a stricter gofmt
+    go = { "goimports", "gofumpt" },
   },
 
   format_on_save = {

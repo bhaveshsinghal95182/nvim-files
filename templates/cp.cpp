@@ -20,6 +20,14 @@ vector<int> input_array(int n) {
 void solve() {}
 
 int main() {
+#ifdef LOCAL
+  // Debug builds (<leader>dd) point CP_INPUT at input.txt so cin has something
+  // to read while stepping. Normal builds never see this.
+  if (const char *in = getenv("CP_INPUT")) {
+    freopen(in, "r", stdin);
+  }
+#endif
+
   ios::sync_with_stdio(false);
   cin.tie(nullptr);
 

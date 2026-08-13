@@ -14,3 +14,6 @@ o.foldenable = true
 o.sessionoptions =
   "blank,buffers,curdir,folds,help,tabpages,winsize,winpos,localoptions"
 
+vim.opt.wrap = true
+vim.opt.linebreak = true
+vim.opt.breakindent = true
