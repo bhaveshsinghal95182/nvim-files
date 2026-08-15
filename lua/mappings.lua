@@ -160,6 +160,14 @@ map("n", "<leader>cp", function()
   vim.fn.search "void solve()"
 end, { desc = "Insert CP template" })
 
+-- Git hunk preview. NvChad's gitsigns config only sets sign icons and no
+-- `on_attach`, and gitsigns ships no default keymaps, so nothing was bound.
+-- Press once to open the float, again to focus it (then `q` to close);
+-- moving the cursor dismisses it on its own.
+map("n", "<leader>gp", function()
+  require("gitsigns").preview_hunk()
+end, { desc = "Preview git hunk in float" })
+
 -- Diagnostic mappings
 map("n", "<leader>za", function()
   vim.diagnostic.open_float(nil, { focus = false, scope = "cursor" })
