@@ -36,5 +36,7 @@ vim.schedule(function()
   require "mappings"
 end)
 
-vim.opt.shell = "pwsh.exe"
-vim.opt.shellcmdflag = "-NoLogo -NoProfile -Command"
+if vim.fn.has "win32" == 1 then
+  vim.opt.shell = "pwsh.exe"
+  vim.opt.shellcmdflag = "-NoLogo -NoProfile -Command"
+end
