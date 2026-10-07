@@ -14,6 +14,16 @@ M.base46 = {
 	},
 }
 
+-- Extra packages for :MasonInstallAll. It already picks up every enabled LSP
+-- server, but conform's "clang_format" has no entry in NvChad's name map, so
+-- the formatter has to be listed by its Mason name.
+M.mason = {
+	pkgs = {
+		"clangd",
+		"clang-format",
+	},
+}
+
 -- M.nvdash = { load_on_startup = true }
 -- M.ui = {
 --       tabufline = {

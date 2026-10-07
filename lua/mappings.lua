@@ -174,9 +174,9 @@ map("n", "<leader>za", function()
 end, { desc = "Show full diagnostic error" })
 
 map("n", "<leader>zc", function()
-  local diagnostics = vim.diagnostic.get(0, { lnum = vim.fn.line(".") - 1 })
+  local diagnostics = vim.diagnostic.get(0, { lnum = vim.fn.line "." - 1 })
   if #diagnostics == 0 then
-    print("No diagnostics on current line")
+    print "No diagnostics on current line"
     return
   end
   local messages = {}
@@ -185,5 +185,5 @@ map("n", "<leader>zc", function()
   end
   local text = table.concat(messages, "\n")
   vim.fn.setreg("+", text)
-  print("Diagnostic copied to clipboard")
+  print "Diagnostic copied to clipboard"
 end, { desc = "Copy diagnostic to clipboard" })

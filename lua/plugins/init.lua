@@ -16,24 +16,14 @@ return {
     },
   },
 
-  -- These are some examples, uncomment them if you want to see them work!
+  -- Mason packages come from chadrc.lua (M.mason.pkgs) plus every enabled LSP
+  -- server, installed with :MasonInstallAll. nvim-lspconfig has no
+  -- ensure_installed option of its own.
   {
     "neovim/nvim-lspconfig",
     config = function()
       require "configs.lspconfig"
     end,
-    opts = {
-      ensure_installed = {
-        "html",
-        "cssls",
-        "ts_ls",
-        "eslint",
-        "tailwindcss",
-        "lua_ls",
-        "prettier",
-        "clangd",
-      },
-    },
   },
 
   {
