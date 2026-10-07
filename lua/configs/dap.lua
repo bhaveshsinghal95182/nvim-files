@@ -226,6 +226,10 @@ dap.configurations.c = cpp_config
 function M.continue()
   if dap.session() then
     dap.continue()
+  elseif vim.bo.filetype == "java" then
+    -- nvim-jdtls registers the adapter and a provider that lists the
+    -- project's main classes (see configs/jdtls.lua); nothing to build here.
+    dap.continue()
   else
     local buf = resolve_buf()
     if not buf then

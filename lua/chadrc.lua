@@ -21,6 +21,11 @@ M.mason = {
 	pkgs = {
 		"clangd",
 		"clang-format",
+		-- Java: jdtls isn't started through vim.lsp.enable (nvim-jdtls owns it),
+		-- so MasonInstallAll can't pick it up on its own.
+		"jdtls",
+		"java-debug-adapter",
+		"java-test",
 	},
 }
 

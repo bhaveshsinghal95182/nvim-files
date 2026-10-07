@@ -54,8 +54,19 @@ return {
         "gomod",
         "gosum",
         "gowork",
+        "java",
       },
     },
+  },
+
+  -- Java LSP (jdtls) + debugging/test running; setup lives in configs/jdtls.
+  {
+    "mfussenegger/nvim-jdtls",
+    ft = "java",
+    dependencies = { "mfussenegger/nvim-dap" },
+    config = function()
+      require "configs.jdtls"
+    end,
   },
 
   { "antosha417/nvim-lsp-file-operations", opts = {} },
@@ -503,6 +514,17 @@ return {
           execute = {
             main = "output/$FILENAME_WITHOUT_EXTENSION.exe",
             args = nil,
+          },
+        },
+        -- Single-file source launch (JDK 11+): no separate javac step, and
+        -- extra top-level classes in the same file just work.
+        java = {
+          extension = "java",
+          template = nil,
+          compile = nil,
+          execute = {
+            main = "java",
+            args = { "$FILENAME_WITH_EXTENSION" },
           },
         },
       },
