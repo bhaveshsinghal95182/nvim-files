@@ -1,4 +1,5 @@
 require "nvchad.autocmds"
+require("external_sync").setup()
 
 -- open help command vertically
 vim.api.nvim_create_autocmd("FileType", {

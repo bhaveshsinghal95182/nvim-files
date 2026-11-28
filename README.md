@@ -35,6 +35,7 @@ lua/
   chadrc.lua              -- NvChad UI/theme overrides (theme: gruvchad)
   options.lua             -- vim.o overrides on top of nvchad.options
   autocmds.lua            -- extra autocommands on top of nvchad.autocmds
+  external_sync.lua       -- reload open buffers after external file writes
   mappings.lua            -- custom keymaps on top of nvchad.mappings
   plugins/init.lua        -- lazy.nvim plugin spec (everything not from NvChad core)
   configs/                -- setup() bodies for individual plugins
@@ -53,6 +54,10 @@ templates/cp.cpp         -- competitive-programming C++ starter file
 `glsl_analyzer`, `gopls` (with inlay hints + staticcheck). `conform.nvim`
 formats on save: `stylua`, `prettier`/`prettierd`, `eslint_d`, `beautysh`,
 `clang_format`, `goimports` + `gofumpt`.
+
+**External edits** — open buffers reload as soon as OpenCode or another process
+writes the file, including atomic replacements. Buffers with unsaved Neovim
+changes stay untouched and show a warning.
 
 **Treesitter** — parsers for web (html/css/js/ts/tsx), systems (c/cpp/rust/go),
 lua, vim, markdown, glsl; `nvim-ts-autotag` for auto-closing/renaming tags.
